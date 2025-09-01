@@ -1,0 +1,15 @@
+
+[Unit]
+Description=Telebridge (Telegram ↔ OpenAI builder)
+After=network.target
+
+[Service]
+Type=simple
+User=middleman
+WorkingDirectory=/srv/telebridge
+ExecStart=/srv/telebridge/.venv/bin/python /srv/telebridge/telebridge.py
+Restart=always
+EnvironmentFile=/etc/telebridge.env
+
+[Install]
+WantedBy=multi-user.target
